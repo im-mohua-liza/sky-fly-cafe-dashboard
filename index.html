@@ -1,0 +1,1087 @@
+<title>Sky Fly Cafe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ground:        #f7ecd9;
+    --surface:        #fdf6ea;
+    --surface-2:      #f0e0bf;
+    --ink:            #2e1d13;
+    --ink-secondary:  #6b5540;
+    --ink-muted:      #9c8873;
+    --line:           #e6d5b3;
+    --axis:           #cbb693;
+    --border:         rgba(74,46,26,0.14);
+
+    --sky:            #b87821;
+    --sky-soft:       rgba(184,120,33,0.12);
+    --dawn:           #9c3d24;
+    --dawn-soft:      rgba(156,61,36,0.12);
+    --aqua:           #12805c;
+
+    --hero-a:         #2a1810;
+    --hero-b:         #4a2f1c;
+    --hero-c:         #7a5230;
+    --hero-glow:      #e8a15c;
+    --hero-ink:       #f8efdd;
+    --hero-ink-sub:   rgba(248,239,221,0.74);
+
+    --shadow-warm:    rgba(74,46,26,0.16);
+
+    --font-display: "Fraunces", "Georgia", serif;
+    --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:        #18110a;
+      --surface:        #221810;
+      --surface-2:      #2c2015;
+      --ink:            #f5e9d8;
+      --ink-secondary:  #cdb99e;
+      --ink-muted:      #9c8873;
+      --line:           #3a2c1e;
+      --axis:           #4a3826;
+      --border:         rgba(245,233,216,0.12);
+
+      --sky:            #c48720;
+      --sky-soft:       rgba(196,135,32,0.16);
+      --dawn:           #b03f22;
+      --dawn-soft:      rgba(176,63,34,0.16);
+      --aqua:           #2fa374;
+
+      --hero-a:         #0e0906;
+      --hero-b:         #24160d;
+      --hero-c:         #4a3018;
+      --hero-glow:      #c98a4c;
+      --shadow-warm:    rgba(0,0,0,0.4);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground:        #18110a;
+    --surface:        #221810;
+    --surface-2:      #2c2015;
+    --ink:            #f5e9d8;
+    --ink-secondary:  #cdb99e;
+    --ink-muted:      #9c8873;
+    --line:           #3a2c1e;
+    --axis:           #4a3826;
+    --border:         rgba(245,233,216,0.12);
+
+    --sky:            #c48720;
+    --sky-soft:       rgba(196,135,32,0.16);
+    --dawn:           #b03f22;
+    --dawn-soft:      rgba(176,63,34,0.16);
+    --aqua:           #2fa374;
+
+    --hero-a:         #0e0906;
+    --hero-b:         #24160d;
+    --hero-c:         #4a3018;
+    --hero-glow:      #c98a4c;
+    --shadow-warm:    rgba(0,0,0,0.4);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; border-radius: 4px; }
+
+  .icon-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .icn, .brand-icon, .kpi-icon, .h2-icon {
+    display: inline-block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .bg-pattern {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    color: var(--ink);
+    opacity: 0.05;
+  }
+
+  .topbar, .hero, .kpi-strip, main, footer { position: relative; z-index: 1; }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 28px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .wordmark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .wordmark .brand-icon {
+    width: 30px; height: 30px;
+    flex: none;
+    color: var(--sky);
+  }
+  .wordmark .brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .wordmark .brand-name {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 23px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .wordmark .brand-tag {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sky);
+  }
+  .topbar-tag {
+    font-size: 13px;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .topbar-tag .icn { width: 15px; height: 15px; color: var(--ink-muted); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    margin: 0 0 64px;
+    padding: 56px 28px 84px;
+    background:
+      radial-gradient(620px 380px at 82% 8%, color-mix(in srgb, var(--hero-glow) 55%, transparent), transparent 70%),
+      linear-gradient(160deg, var(--hero-a) 0%, var(--hero-b) 55%, var(--hero-c) 100%);
+    color: var(--hero-ink);
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.35) 1px, transparent 1px);
+    background-size: 34px 34px;
+    opacity: 0.06;
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    max-width: 1024px;
+    margin: 0 auto;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--hero-ink-sub);
+    margin: 0 0 18px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--hero-glow);
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(30px, 4.2vw, 46px);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    margin: 0 0 14px;
+    max-width: 15ch;
+    text-wrap: balance;
+  }
+  .hero p.lede {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--hero-ink-sub);
+    max-width: 52ch;
+    margin: 0 0 40px;
+  }
+
+  .hero-figure {
+    display: flex;
+    align-items: flex-end;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .hero-figure .label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--hero-ink-sub);
+    margin: 0 0 6px;
+  }
+  .hero-figure .value {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: clamp(44px, 7vw, 68px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .hero-figure .value sup {
+    font-size: 0.35em;
+    font-weight: 600;
+    color: var(--hero-ink-sub);
+    margin-left: 4px;
+  }
+  .hero-spark { display: block; margin-top: 10px; }
+
+  /* KPI strip, overlapping hero bottom edge */
+  .kpi-strip {
+    position: relative;
+    max-width: 1024px;
+    margin: -52px auto 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 22px 44px -20px var(--shadow-warm);
+  }
+  .kpi {
+    background: var(--surface);
+    padding: 20px 18px 18px;
+    min-width: 0;
+    transition: background-color 0.15s ease;
+  }
+  .kpi:hover { background: var(--surface-2); }
+  .kpi .kpi-icon {
+    width: 18px; height: 18px;
+    color: var(--sky);
+    margin-bottom: 10px;
+    opacity: 0.85;
+  }
+  .kpi .k-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 0 0 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .kpi .k-value {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .kpi .k-sub {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    margin-top: 4px;
+  }
+  .kpi .k-sub.good { color: var(--aqua); font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .kpi-strip { grid-template-columns: repeat(2, 1fr); border-radius: 12px; }
+  }
+
+  /* ---------- Sections ---------- */
+  main { padding-bottom: 72px; }
+  .section {
+    margin: 0 0 56px;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .section-head h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 24px;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .section-head h2 .h2-icon {
+    width: 19px; height: 19px;
+    color: var(--sky);
+    flex: none;
+  }
+  .section-head p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: var(--ink-secondary);
+    max-width: 56ch;
+  }
+
+  .card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 26px 26px 20px;
+    box-shadow: 0 16px 36px -26px var(--shadow-warm);
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--sky), var(--dawn) 55%, var(--aqua));
+    opacity: 0.85;
+  }
+
+  /* legend */
+  .legend {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--ink-secondary);
+    font-weight: 500;
+  }
+  .legend-key {
+    width: 14px; height: 2px;
+    border-radius: 2px;
+    flex: none;
+  }
+
+  .chart-holder { position: relative; }
+  .chart-holder svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart-holder text { font-family: var(--font-body); fill: var(--ink-muted); }
+
+  .tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 10px 13px;
+    font-size: 12.5px;
+    box-shadow: 0 12px 30px -14px var(--shadow-warm);
+    opacity: 0;
+    transition: opacity 0.08s ease;
+    z-index: 5;
+    min-width: 150px;
+  }
+  .tooltip.show { opacity: 1; }
+  .tooltip .tt-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .tooltip .tt-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 2px 0;
+  }
+  .tooltip .tt-key {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-secondary);
+  }
+  .tooltip .tt-line {
+    width: 12px; height: 2px; border-radius: 2px; flex: none;
+  }
+  .tooltip .tt-val {
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  details.table-toggle {
+    margin-top: 16px;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+  }
+  details.table-toggle > summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  details.table-toggle > summary::-webkit-details-marker { display: none; }
+  details.table-toggle > summary::before {
+    content: "▸";
+    font-size: 11px;
+    color: var(--ink-muted);
+    transition: transform 0.12s ease;
+  }
+  details.table-toggle[open] > summary::before { transform: rotate(90deg); }
+  details.table-toggle > summary:hover { color: var(--ink); }
+
+  .data-table-wrap { overflow-x: auto; margin-top: 12px; }
+  table.data-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px;
+    min-width: 480px;
+  }
+  table.data-table th, table.data-table td {
+    text-align: right;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  table.data-table th:first-child, table.data-table td:first-child {
+    text-align: left;
+    font-variant-numeric: normal;
+  }
+  table.data-table thead th {
+    color: var(--ink-muted);
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--axis);
+  }
+  table.data-table tbody td { color: var(--ink-secondary); }
+  table.data-table tbody td:first-child { color: var(--ink); font-weight: 500; }
+  table.data-table tfoot td {
+    font-weight: 700;
+    color: var(--ink);
+    border-top: 1px solid var(--axis);
+    border-bottom: none;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 780px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  .mix-callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink-secondary);
+    margin: 2px 0 18px;
+    padding: 12px 14px;
+    background: var(--surface-2);
+    border-radius: 12px;
+    line-height: 1.5;
+  }
+  .mix-callout strong { color: var(--ink); }
+  .mix-callout .icn {
+    width: 16px; height: 16px;
+    flex: none;
+    margin-top: 2px;
+    color: var(--dawn);
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 32px 28px 44px;
+    background: var(--surface-2);
+  }
+  footer .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  footer .foot-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 17px;
+  }
+  footer .foot-brand .icn { width: 18px; height: 18px; color: var(--sky); }
+  footer p {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin: 0;
+    max-width: 46ch;
+    line-height: 1.5;
+  }
+
+  .bar-row { cursor: default; }
+  .bar-row rect.hit { fill: transparent; }
+  .bar-row:hover rect.bar-fill, .bar-row.active rect.bar-fill {
+    filter: brightness(1.08);
+  }
+</style>
+
+<svg class="icon-defs" aria-hidden="true">
+  <defs>
+    <symbol id="icon-cup" viewBox="0 0 24 24">
+      <path d="M4 8.5h13v6.5a4.5 4.5 0 0 1-4.5 4.5h-4A4.5 4.5 0 0 1 4 15V8.5z"/>
+      <path d="M17 10h1.6a2.4 2.4 0 0 1 0 4.8H17"/>
+      <path d="M8 3.2c0 1-1.1 1-1.1 2s1.1 1 1.1 2M12.4 3.2c0 1-1.1 1-1.1 2s1.1 1 1.1 2" stroke-width="1.3"/>
+    </symbol>
+    <symbol id="icon-bean" viewBox="0 0 24 24">
+      <path d="M12 3c4.2 1 7.2 4.4 7.2 9s-3 8-7.2 9c-4.2-1-7.2-4.4-7.2-9s3-8 7.2-9z"/>
+      <path d="M9 5.5c2.2 2 2.2 5 0 6.5s-2.2 5.5 0 7.5" stroke-width="1.3"/>
+    </symbol>
+    <symbol id="icon-leaf" viewBox="0 0 24 24">
+      <path d="M5 19c8.5 0 14.5-6.2 14.5-14.5 0 0-9.3 0-13.4 5.2-3 3.1-3 6.3-1.1 9.3z"/>
+      <path d="M5.3 18.7c2-4.2 5.2-7.3 9.4-9.4" stroke-width="1.3"/>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.2"/>
+      <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke-width="1.3"/>
+    </symbol>
+    <symbol id="icon-cloud" viewBox="0 0 24 24">
+      <path d="M7.2 18a4.2 4.2 0 1 1 .6-8.36A5.3 5.3 0 0 1 17.8 11a3.6 3.6 0 0 1-.5 7H7.2z"/>
+    </symbol>
+    <symbol id="icon-croissant" viewBox="0 0 24 24">
+      <path d="M3 15c1-5 5-9.5 10-10.7 2.3-.6 4.3.2 5 1.7.8 1.8-.4 3.7-2.6 5.4-3 2.3-2.6 5.2 0 5.9 2 .5 4-.4 5.1-2.2" stroke-width="1.3"/>
+      <path d="M4.5 16c2.7-1.6 5.3-1.6 8 0M6 18.4c1.9-1 3.7-1 5.6 0" stroke-width="1.1"/>
+    </symbol>
+  </defs>
+</svg>
+
+<svg class="bg-pattern" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="beanTile" width="110" height="110" patternUnits="userSpaceOnUse" patternTransform="rotate(16)">
+      <g fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M20 14c5 1.1 8.4 5 8.4 10.2S25 34 20 35.1c-5-1.1-8.4-5-8.4-10.2S15 15.1 20 14z"/>
+        <path d="M17.4 17.6c2.6 2.3 2.6 5.8 0 7.6s-2.6 6.3 0 8.6" stroke-width="1.1"/>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.8">
+        <path d="M78 62c4 .6 6.8 3.9 6.8 8s-2.8 7.4-6.8 8c-4-.6-6.8-3.9-6.8-8s2.8-7.4 6.8-8z"/>
+        <path d="M75.9 65c2 1.8 2 4.6 0 6s-2 4.8 0 6.6" stroke-width="0.9"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#beanTile)"/>
+</svg>
+
+<div class="topbar wrap">
+  <div class="wordmark">
+    <svg class="brand-icon" viewBox="0 0 24 24"><use href="#icon-cup"/></svg>
+    <div class="brand-text">
+      <span class="brand-name">Sky Fly Cafe</span>
+      <span class="brand-tag">Coffee &middot; Pastry &middot; Provisions</span>
+    </div>
+  </div>
+  <div class="topbar-tag"><svg class="icn" viewBox="0 0 24 24"><use href="#icon-bean"/></svg>Sales &amp; profit dashboard</div>
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Annual performance</p>
+    <h1>Twelve months of Sky Fly Cafe, poured into one clear view.</h1>
+    <p class="lede">From the first espresso pull to the last pastry sold, every month of Sky Fly Cafe's revenue, cost of running the counter, and what's left over at close.</p>
+
+    <div class="hero-figure">
+      <div>
+        <p class="label">Annual net profit</p>
+        <div class="value" id="hero-value">$71,549</div>
+      </div>
+      <svg id="hero-spark" class="hero-spark" width="150" height="40" viewBox="0 0 150 40" aria-hidden="true"></svg>
+    </div>
+  </div>
+</section>
+
+<div class="kpi-strip wrap" role="list" aria-label="Key annual metrics">
+  <div class="kpi" role="listitem">
+    <svg class="kpi-icon" viewBox="0 0 24 24" style="color:var(--sky)"><use href="#icon-cup"/></svg>
+    <p class="k-label">Annual revenue</p>
+    <p class="k-value">$209,334</p>
+    <p class="k-sub">Across 6 product lines</p>
+  </div>
+  <div class="kpi" role="listitem">
+    <svg class="kpi-icon" viewBox="0 0 24 24" style="color:var(--dawn)"><use href="#icon-bean"/></svg>
+    <p class="k-label">Annual expenses</p>
+    <p class="k-value">$137,785</p>
+    <p class="k-sub">Rent, wages, COGS &amp; more</p>
+  </div>
+  <div class="kpi" role="listitem">
+    <svg class="kpi-icon" viewBox="0 0 24 24" style="color:var(--aqua)"><use href="#icon-leaf"/></svg>
+    <p class="k-label">Avg. profit margin</p>
+    <p class="k-value">34.2%</p>
+    <p class="k-sub">Ranged 28.4%–37.5%</p>
+  </div>
+  <div class="kpi" role="listitem">
+    <svg class="kpi-icon" viewBox="0 0 24 24" style="color:var(--sky)"><use href="#icon-sun"/></svg>
+    <p class="k-label">Best month</p>
+    <p class="k-value">December</p>
+    <p class="k-sub good">$7,415 net profit</p>
+  </div>
+  <div class="kpi" role="listitem">
+    <svg class="kpi-icon" viewBox="0 0 24 24" style="color:var(--ink-muted)"><use href="#icon-cloud"/></svg>
+    <p class="k-label">Slowest month</p>
+    <p class="k-value">February</p>
+    <p class="k-sub">$4,095 net profit</p>
+  </div>
+</div>
+
+<main class="wrap" style="margin-top: 64px;">
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2><svg class="h2-icon" viewBox="0 0 24 24"><use href="#icon-cup"/></svg>Revenue, costs &amp; what's left</h2>
+        <p>Monthly revenue held a steady climb through the year while expenses tracked close behind — net profit widened from a quiet February into a strong close in December.</p>
+      </div>
+      <div class="legend" id="line-legend"></div>
+    </div>
+    <div class="card">
+      <div class="chart-holder" id="trend-chart">
+        <svg id="trend-svg" viewBox="0 0 880 340" role="img" aria-label="Monthly revenue, expenses and net profit line chart"></svg>
+        <div class="tooltip" id="trend-tooltip"></div>
+      </div>
+      <details class="table-toggle">
+        <summary>View monthly figures as a table</summary>
+        <div class="data-table-wrap">
+          <table class="data-table" id="trend-table">
+            <thead><tr><th>Month</th><th>Revenue</th><th>Expenses</th><th>Net profit</th><th>Margin</th></tr></thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid-2">
+      <div>
+        <div class="section-head">
+          <div><h2><svg class="h2-icon" viewBox="0 0 24 24"><use href="#icon-croissant"/></svg>What's selling</h2><p>Revenue by product line, full year.</p></div>
+        </div>
+        <div class="mix-callout"><svg class="icn" viewBox="0 0 24 24"><use href="#icon-bean"/></svg><span><strong>Coffee &amp; Espresso</strong> alone drives 32% of Sky Fly Cafe's annual revenue — more than Tea, Cold Drinks and Merchandise combined.</span></div>
+        <div class="card">
+          <div class="chart-holder" id="mix-chart">
+            <svg id="mix-svg" viewBox="0 0 480 268" role="img" aria-label="Annual revenue by product category"></svg>
+            <div class="tooltip" id="mix-tooltip"></div>
+          </div>
+          <details class="table-toggle">
+            <summary>View as a table</summary>
+            <div class="data-table-wrap">
+              <table class="data-table" id="mix-table">
+                <thead><tr><th>Category</th><th>Revenue</th><th>Share</th></tr></thead>
+                <tbody></tbody>
+                <tfoot></tfoot>
+              </table>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-head">
+          <div><h2><svg class="h2-icon" viewBox="0 0 24 24"><use href="#icon-leaf"/></svg>Where it goes</h2><p>Annual expenses by category.</p></div>
+        </div>
+        <div class="mix-callout"><svg class="icn" viewBox="0 0 24 24"><use href="#icon-leaf"/></svg><span><strong>Staff wages</strong> are Sky Fly Cafe's single biggest cost at 49% of expenses — nearly rent and ingredients combined.</span></div>
+        <div class="card">
+          <div class="chart-holder" id="exp-chart">
+            <svg id="exp-svg" viewBox="0 0 480 328" role="img" aria-label="Annual expenses by category"></svg>
+            <div class="tooltip" id="exp-tooltip"></div>
+          </div>
+          <details class="table-toggle">
+            <summary>View as a table</summary>
+            <div class="data-table-wrap">
+              <table class="data-table" id="exp-table">
+                <thead><tr><th>Category</th><th>Cost</th><th>Share</th></tr></thead>
+                <tbody></tbody>
+                <tfoot></tfoot>
+              </table>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand"><svg class="icn" viewBox="0 0 24 24"><use href="#icon-cup"/></svg>Sky Fly Cafe</div>
+    <p>Figures reflect Sky Fly Cafe's monthly sales and expense ledger across Jan–Dec — revenue by product line, costs by category, and the net profit each month left behind.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var revenue  = [14917.5,14395,16442.5,17965,17345,17098.5,18324,18661,17513,17955,18252.5,20465];
+  var expenses = [10510,10300,11010,11230,11250,11825,11915,12005,11510,11430,11750,13050];
+  var profit   = revenue.map(function(r,i){ return r - expenses[i]; });
+  var margin   = revenue.map(function(r,i){ return profit[i]/r; });
+
+  var mix = [
+    { label: "Coffee & Espresso", value: 67900 },
+    { label: "Sandwiches",        value: 54145 },
+    { label: "Pastries",          value: 31900 },
+    { label: "Cold Drinks",       value: 28305 },
+    { label: "Tea",               value: 16740 },
+    { label: "Merchandise",       value: 10344 }
+  ];
+  var expenseMix = [
+    { label: "Staff Wages",              value: 67300 },
+    { label: "Ingredients / COGS",       value: 29850 },
+    { label: "Rent",                     value: 26400 },
+    { label: "Utilities",                value: 4890 },
+    { label: "Marketing",                value: 3500 },
+    { label: "Equipment & Maintenance",  value: 2370 },
+    { label: "Insurance",                value: 2160 },
+    { label: "Miscellaneous",            value: 1315 }
+  ];
+
+  var cssVar = function (name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  };
+  var money = function (v, decimals) {
+    return "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: decimals || 0, maximumFractionDigits: decimals || 0 });
+  };
+  var pct = function (v) { return (v * 100).toFixed(1) + "%"; };
+
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs) {
+    var n = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+
+  /* ---------------- Line / trend chart ---------------- */
+  function buildTrendChart() {
+    var svg = document.getElementById("trend-svg");
+    var tooltip = document.getElementById("trend-tooltip");
+    var holder = document.getElementById("trend-chart");
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var W = 880, H = 340;
+    var m = { left: 60, right: 96, top: 20, bottom: 34 };
+    var plotW = W - m.left - m.right;
+    var plotH = H - m.top - m.bottom;
+
+    var yMax = 22000;
+    var ticks = [0, 5000, 10000, 15000, 20000];
+
+    var gridline = cssVar("--line");
+    var axisColor = cssVar("--axis");
+    var mutedColor = cssVar("--ink-muted");
+    var secColor = cssVar("--ink-secondary");
+    var surface = cssVar("--surface");
+
+    var series = [
+      { key: "revenue", name: "Revenue", color: cssVar("--sky"), values: revenue },
+      { key: "expenses", name: "Expenses", color: cssVar("--dawn"), values: expenses },
+      { key: "profit", name: "Net profit", color: cssVar("--aqua"), values: profit }
+    ];
+
+    // legend
+    var legend = document.getElementById("line-legend");
+    legend.innerHTML = "";
+    series.forEach(function (s) {
+      var item = document.createElement("div");
+      item.className = "legend-item";
+      var key = document.createElement("span");
+      key.className = "legend-key";
+      key.style.background = s.color;
+      item.appendChild(key);
+      item.appendChild(document.createTextNode(s.name));
+      legend.appendChild(item);
+    });
+
+    function xAt(i) { return m.left + (plotW * i) / (months.length - 1); }
+    function yAt(v) { return m.top + plotH - (v / yMax) * plotH; }
+
+    // gridlines + y labels
+    ticks.forEach(function (t) {
+      var y = yAt(t);
+      svg.appendChild(el("line", { x1: m.left, x2: W - m.right, y1: y, y2: y, stroke: gridline, "stroke-width": 1 }));
+      var label = el("text", { x: m.left - 10, y: y + 4, "text-anchor": "end", "font-size": 11.5, fill: mutedColor });
+      label.textContent = t === 0 ? "$0" : "$" + t / 1000 + "K";
+      svg.appendChild(label);
+    });
+    // baseline
+    svg.appendChild(el("line", { x1: m.left, x2: W - m.right, y1: yAt(0), y2: yAt(0), stroke: axisColor, "stroke-width": 1 }));
+
+    // month labels
+    months.forEach(function (mo, i) {
+      var t = el("text", { x: xAt(i), y: H - 10, "text-anchor": "middle", "font-size": 11.5, fill: mutedColor });
+      t.textContent = mo;
+      svg.appendChild(t);
+    });
+
+    // lines
+    series.forEach(function (s) {
+      var d = s.values.map(function (v, i) { return (i === 0 ? "M" : "L") + xAt(i).toFixed(1) + "," + yAt(v).toFixed(1); }).join(" ");
+      svg.appendChild(el("path", { d: d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    });
+
+    // end markers + end labels
+    series.forEach(function (s, si) {
+      var lastI = s.values.length - 1;
+      var x = xAt(lastI), y = yAt(s.values[lastI]);
+      svg.appendChild(el("circle", { cx: x, cy: y, r: 6, fill: s.color, stroke: surface, "stroke-width": 2 }));
+      var lg = el("text", { x: x + 10, y: y - 5, "font-size": 11.5, "font-weight": 600, fill: secColor });
+      lg.textContent = s.name;
+      svg.appendChild(lg);
+      var lv = el("text", { x: x + 10, y: y + 10, "font-size": 12.5, "font-weight": 700, fill: cssVar("--ink") });
+      lv.textContent = money(Math.round(s.values[lastI]));
+      svg.appendChild(lv);
+    });
+
+    // hover layer
+    var hoverGroup = el("g", { opacity: 0 });
+    var crosshair = el("line", { y1: m.top, y2: yAt(0), stroke: axisColor, "stroke-width": 1 });
+    hoverGroup.appendChild(crosshair);
+    var hoverDots = series.map(function (s) {
+      var c = el("circle", { r: 5, fill: s.color, stroke: surface, "stroke-width": 2 });
+      hoverGroup.appendChild(c);
+      return c;
+    });
+    svg.appendChild(hoverGroup);
+
+    var colW = plotW / months.length;
+    months.forEach(function (mo, i) {
+      var hit = el("rect", { x: m.left + colW * i, y: m.top, width: colW, height: plotH, fill: "transparent" });
+      hit.addEventListener("pointerenter", function () { showMonth(i); });
+      hit.addEventListener("pointermove", function () { showMonth(i); });
+      svg.appendChild(hit);
+    });
+    svg.addEventListener("pointerleave", function () {
+      hoverGroup.setAttribute("opacity", 0);
+      tooltip.classList.remove("show");
+    });
+
+    function showMonth(i) {
+      hoverGroup.setAttribute("opacity", 1);
+      var x = xAt(i);
+      crosshair.setAttribute("x1", x); crosshair.setAttribute("x2", x);
+      hoverDots.forEach(function (dot, si) { dot.setAttribute("cx", x); dot.setAttribute("cy", yAt(series[si].values[i])); });
+
+      tooltip.innerHTML = "";
+      var title = document.createElement("div");
+      title.className = "tt-title";
+      title.textContent = months[i];
+      tooltip.appendChild(title);
+      series.forEach(function (s) {
+        var row = document.createElement("div");
+        row.className = "tt-row";
+        var key = document.createElement("span");
+        key.className = "tt-key";
+        var line = document.createElement("span");
+        line.className = "tt-line";
+        line.style.background = s.color;
+        key.appendChild(line);
+        key.appendChild(document.createTextNode(s.name));
+        var val = document.createElement("span");
+        val.className = "tt-val";
+        val.textContent = money(Math.round(s.values[i]));
+        row.appendChild(key); row.appendChild(val);
+        tooltip.appendChild(row);
+      });
+
+      var pxRatio = holder.clientWidth / W;
+      var left = x * pxRatio + 14;
+      var maxLeft = holder.clientWidth - 175;
+      if (left > maxLeft) left = x * pxRatio - 175 - 14;
+      tooltip.style.left = Math.max(4, left) + "px";
+      tooltip.style.top = "8px";
+      tooltip.classList.add("show");
+    }
+
+    // table
+    var tbody = document.querySelector("#trend-table tbody");
+    var tfoot = document.querySelector("#trend-table tfoot");
+    tbody.innerHTML = "";
+    months.forEach(function (mo, i) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + mo + "</td><td>" + money(Math.round(revenue[i])) + "</td><td>" + money(Math.round(expenses[i])) + "</td><td>" + money(Math.round(profit[i])) + "</td><td>" + pct(margin[i]) + "</td>";
+      tbody.appendChild(tr);
+    });
+    var totalRev = revenue.reduce(function(a,b){return a+b;},0);
+    var totalExp = expenses.reduce(function(a,b){return a+b;},0);
+    var totalProfit = totalRev - totalExp;
+    tfoot.innerHTML = "<tr><td>Total / avg</td><td>" + money(Math.round(totalRev)) + "</td><td>" + money(Math.round(totalExp)) + "</td><td>" + money(Math.round(totalProfit)) + "</td><td>" + pct(totalProfit/totalRev) + "</td></tr>";
+  }
+
+  /* ---------------- Horizontal bar chart ---------------- */
+  function buildBarChart(opts) {
+    var svg = document.getElementById(opts.svgId);
+    var tooltip = document.getElementById(opts.tooltipId);
+    var holder = document.getElementById(opts.holderId);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var data = opts.data.slice().sort(function (a, b) { return b.value - a.value; });
+    var total = data.reduce(function (s, d) { return s + d.value; }, 0);
+
+    var vb = svg.viewBox.baseVal;
+    var W = vb.width, H = vb.height;
+    var rowH = H / data.length;
+    var barH = Math.min(20, rowH - 16);
+    var labelW = 168;
+    var rightPad = 78;
+    var plotW = W - labelW - rightPad;
+    var maxV = Math.max.apply(null, data.map(function (d) { return d.value; }));
+
+    var mutedColor = cssVar("--ink-muted");
+    var secColor = cssVar("--ink-secondary");
+    var inkColor = cssVar("--ink");
+    var gridline = cssVar("--line");
+
+    // baseline
+    svg.appendChild(el("line", { x1: labelW, x2: labelW, y1: 4, y2: H - 4, stroke: gridline, "stroke-width": 1 }));
+
+    data.forEach(function (d, i) {
+      var cy = rowH * i + rowH / 2;
+      var barY = cy - barH / 2;
+      var barW = Math.max(2, (d.value / maxV) * plotW);
+
+      var g = el("g", { class: "bar-row" });
+
+      var label = el("text", { x: labelW - 12, y: cy + 4, "text-anchor": "end", "font-size": 12.5, "font-weight": 500, fill: inkColor });
+      label.textContent = d.label;
+      g.appendChild(label);
+
+      var bar = el("rect", { class: "bar-fill", x: labelW, y: barY, width: barW, height: barH, rx: 4, fill: opts.color, style: "transition: filter .1s ease;" });
+      g.appendChild(bar);
+
+      var val = el("text", { x: labelW + barW + 8, y: cy + 4, "font-size": 12, "font-weight": 700, fill: secColor });
+      val.textContent = money(d.value);
+      g.appendChild(val);
+
+      var hit = el("rect", { class: "hit", x: 0, y: rowH * i, width: W, height: rowH });
+      g.appendChild(hit);
+      svg.appendChild(g);
+
+      g.addEventListener("pointerenter", function () { show(d, g); });
+      g.addEventListener("pointermove", function () { show(d, g); });
+      g.addEventListener("pointerleave", function () { tooltip.classList.remove("show"); g.classList.remove("active"); });
+
+      function show(d, g) {
+        g.classList.add("active");
+        tooltip.innerHTML = "";
+        var title = document.createElement("div");
+        title.className = "tt-title";
+        title.textContent = d.label;
+        tooltip.appendChild(title);
+        var row1 = document.createElement("div");
+        row1.className = "tt-row";
+        row1.innerHTML = '<span class="tt-key">' + opts.valueLabel + '</span><span class="tt-val">' + money(d.value) + '</span>';
+        tooltip.appendChild(row1);
+        var row2 = document.createElement("div");
+        row2.className = "tt-row";
+        row2.innerHTML = '<span class="tt-key">Share of total</span><span class="tt-val">' + pct(d.value / total) + '</span>';
+        tooltip.appendChild(row2);
+
+        var pxRatio = holder.clientWidth / W;
+        var left = Math.min(holder.clientWidth - 175, (labelW + barW + 12) * pxRatio);
+        tooltip.style.left = Math.max(4, left) + "px";
+        tooltip.style.top = (barY * (holder.clientWidth / W) - 6) + "px";
+        tooltip.classList.add("show");
+      }
+    });
+
+    // table
+    var tbody = document.querySelector("#" + opts.tableId + " tbody");
+    var tfoot = document.querySelector("#" + opts.tableId + " tfoot");
+    tbody.innerHTML = "";
+    data.forEach(function (d) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + d.label + "</td><td>" + money(d.value) + "</td><td>" + pct(d.value / total) + "</td>";
+      tbody.appendChild(tr);
+    });
+    tfoot.innerHTML = "<tr><td>Total</td><td>" + money(total) + "</td><td>100.0%</td></tr>";
+  }
+
+  /* ---------------- Hero sparkline ---------------- */
+  function buildSparkline() {
+    var svg = document.getElementById("hero-spark");
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var W = 150, H = 40, pad = 5;
+    var maxV = Math.max.apply(null, profit), minV = Math.min.apply(null, profit);
+    function x(i) { return pad + (i * (W - pad * 2)) / (profit.length - 1); }
+    function y(v) { return H - pad - ((v - minV) / (maxV - minV)) * (H - pad * 2); }
+    var d = profit.map(function (v, i) { return (i === 0 ? "M" : "L") + x(i).toFixed(1) + "," + y(v).toFixed(1); }).join(" ");
+    svg.appendChild(el("path", { d: d, fill: "none", stroke: "rgba(246,245,240,0.5)", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+    var lastI = profit.length - 1;
+    svg.appendChild(el("circle", { cx: x(lastI), cy: y(profit[lastI]), r: 3.5, fill: "#e8a15c" }));
+  }
+
+  function render() {
+    buildTrendChart();
+    buildBarChart({ svgId: "mix-svg", tooltipId: "mix-tooltip", holderId: "mix-chart", tableId: "mix-table", data: mix, color: cssVar("--sky"), valueLabel: "Revenue" });
+    buildBarChart({ svgId: "exp-svg", tooltipId: "exp-tooltip", holderId: "exp-chart", tableId: "exp-table", data: expenseMix, color: cssVar("--dawn"), valueLabel: "Cost" });
+    buildSparkline();
+  }
+
+  render();
+  window.addEventListener("resize", function () {
+    clearTimeout(window.__skyflyResize);
+    window.__skyflyResize = setTimeout(render, 150);
+  });
+})();
+</script>
